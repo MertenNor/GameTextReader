@@ -114,5 +114,12 @@ if ($SelfTest) {
     if ($dependencyCode -ne 0) { throw "The built program needs files a fresh Windows doesn't have. The list above says which." }
     Write-Host "It started in an empty data folder, stayed open, and has what it needs." -ForegroundColor Green
 }
+# The SHA-256 of the built program, for the release notes: people can check their download against it.
+$hash = (Get-FileHash -Algorithm SHA256 -Path $built).Hash.ToLower()
+$hashFile = "$built.sha256"
+"$hash  $(Split-Path $built -Leaf)" | Set-Content -Path $hashFile -Encoding ascii
+Write-Host "SHA-256: $hash" -ForegroundColor Green
+Write-Host "Saved in $(Resolve-Path $hashFile)"
+
 $minutes = [math]::Round(((Get-Date) - $started).TotalMinutes, 1)
 Write-Host "`nDone in $minutes minutes: $(Resolve-Path $built)" -ForegroundColor Green

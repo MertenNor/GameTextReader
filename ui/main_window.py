@@ -503,7 +503,7 @@ class MainWindow(QMainWindow):
             ]
         else:
             text, level = "Up to date", "ok"
-        self._finish_update_part("app", UpdatePart("GameTextReader", text, level, lines, result.newest.version if result else "",
+        self._finish_update_part("app", UpdatePart("GameTextReader", text, level, lines, result.newest.version if result and result.newest else "",
                                                    release=result.newest if result and result.is_outdated else None))
 
     def _on_addons_checked(self) -> None:
