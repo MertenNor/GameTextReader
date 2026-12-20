@@ -1,0 +1,11 @@
+PySide6==6.11.2
+keyboard==0.13.5
+mouse==0.7.1
+Pillow==12.3.0
+numpy==2.5.3
+winsdk==1.0.0b10; sys_platform == "win32"
+pywin32==312; sys_platform == "win32"
+onnxruntime==1.31.0
+PyYAML==6.0.3
+packaging==26.3
+certifi==2026.10.23

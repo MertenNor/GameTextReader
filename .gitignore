@@ -1,0 +1,54 @@
+# Local-only project notes, never commit this
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+venv_build/
+*.egg-info/
+
+# Build output
+dist/
+.venv-build/
+dist-selftest/
+build/
+BUILD/dist/
+BUILD/build/
+*.spec
+
+# Editor/OS junk
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local-only: design mockups, the helper that starts the previous version (a path on this computer), shortcuts to the chat history
+dev/
+
+# The chat history tools are private (the page and its database hold everything typed)
+tools/make_chat_history.py
+tools/schedule_chat_history.ps1
+
+# Caches and local tool folders
+.ruff_cache/
+.claude/
+
+# Shortcuts hold paths on this computer
+*.lnk
+
+# Private to the developer: notes, test and helper scripts, the files of the services the developer runs, private settings
+TODO.md
+scripts/
+tests/
+dev/
+private_config.py
+docs/*
+!docs/PROJECT_LAYOUT.md
+!docs/SCREEN_READER_WALKTHROUGH.md
+tools/*
+!tools/build_exe.py
+!tools/check_dependencies.py
+!tools/frozen_selftest.py
