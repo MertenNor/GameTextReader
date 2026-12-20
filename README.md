@@ -5,6 +5,8 @@ of your screen.
 
 It was made for people who cannot easily read the screen.
 
+![The Read Areas tab of GameTextReader](assets/screenshot_read_areas.png)
+
 ## What it does
 
 - **Read Areas:** pick a part of the screen, press a hotkey, and the text in it is read aloud. A **Quick Read Area** lets you drag
