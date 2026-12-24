@@ -624,7 +624,7 @@ class DetectionAreasSection(QWidget):
         overlay.area_selected.connect(lambda rect: self._on_picked(rect, overlay, main_window, on_picked))
         overlay.cancelled.connect(lambda: self._end_pick(main_window))
         # This app's own window would otherwise be in the picture (unless that option is off).
-        self._minimized_for_pick = self._minimize_checkbox.isChecked()
+        self._minimized_for_pick = self._minimize_checkbox.isChecked() and main_window.isVisible()
         if self._minimized_for_pick:
             main_window.showMinimized()
         if self._freeze_checkbox.isChecked():

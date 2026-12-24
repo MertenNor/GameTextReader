@@ -70,6 +70,7 @@ from ui.settings.settings_page import SettingsPage
 from ui.voices.voice_manager_page import VoiceManagerPage
 from ui.automations.automations_page import AutomationsPage
 from ui import window_memory
+from ui.tray import Tray
 from ui.help.debug_window import DebugWindow
 from ui.automations.refused_pictures_dialog import RefusedPicturesDialog
 from ui.text_rules.text_filters_page import TextFiltersPage
@@ -301,6 +302,7 @@ class MainWindow(QMainWindow):
         # Every window opens where and as big as it was last time; the places are kept in the settings.
         window_memory.attach(self.app_settings.window_geometry, lambda: app_settings_service.save_settings(self.app_settings))
         window_memory.remember(self, "main")
+        Tray(self)  # Minimizing goes to the system tray.
         # Every hotkey button in the app bolds its keys while they're held.
         enable_live_key_feedback(self.hotkey_service)
         self.current_layout_path: str | None = None
