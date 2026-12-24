@@ -110,7 +110,8 @@ class AutoReadAreaRow(AreaRowBase):
             overlay.force_activate()
             return
 
-        main_window.showMinimized()
+        if main_window.isVisible():  # Not while it is in the tray.
+            main_window.showMinimized()
 
         if self.freeze_screen:
             # Capture only after the minimize animation settles, so the
@@ -146,7 +147,8 @@ class AutoReadAreaRow(AreaRowBase):
         self.region = rect
         self.update_accessible_names(self.name_edit.text())
         self.hotkey_service.resume_all()
-        main_window.showNormal()
+        if main_window.isVisible():
+            main_window.showNormal()
         self._area_overlay = None
 
         # Choosing the region and reading it are one continuous action, not
@@ -162,6 +164,7 @@ class AutoReadAreaRow(AreaRowBase):
 
     def _on_area_selection_cancelled(self, main_window: QWidget) -> None:
         self.hotkey_service.resume_all()
-        main_window.showNormal()
+        if main_window.isVisible():
+            main_window.showNormal()
         self._area_overlay = None
         self._finish_read()  # Nothing to read, so an automation can move on.
