@@ -7,10 +7,26 @@ It was made for people who cannot easily read the screen.
 
 ![The Read Areas tab of GameTextReader](assets/screenshot_read_areas.png)
 
+## It can finds the text for you
+
+With a **Find Text Area** you don't have to select anything. Press one hotkey, and every text on the screen gets a box with a
+number. Then choose what to hear:
+
+- **Hold the mouse pointer on a box** for a moment. No click is needed, so it also suits eye trackers and head mice that move the
+  mouse pointer.
+- **Press its number**, or 0 to hear them all.
+- **Click it.**
+
+You decide how long to hold the pointer, how short a text can be, and whether to look at the whole screen or only a part of it.
+
+<img width="60%" alt="Three texts on the screen, each with a colored box and a number" src="https://github.com/user-attachments/assets/5c811aa9-292e-4c9c-9721-cc182667dc2d" />
+
 ## What it does
 
 - **Read Areas:** pick a part of the screen, press a hotkey, and the text in it is read aloud. A **Quick Read Area** lets you drag
-  a new spot every time.
+  a new spot every time, and a **Find Text Area** finds the text by itself.
+- **Floating Player:** a small bar on top of the screen with Back, Pause, Forward, Stop and speed. The buttons can be made up to
+  three times as big, which makes them easier to hit with an eye tracker.
 - **Hotkeys:** keyboard keys, mouse buttons or controller buttons.
 - **Reading the screen (OCR):** Windows OCR, Tesseract, RapidOCR, or an online service with your own key.
 - **Voices:** Windows voices, Piper, Kokoro, or online voices with your own key.
@@ -55,7 +71,8 @@ To build the exe yourself: `.\build.ps1` (it makes its own build environment the
 
 ## Privacy
 
-- The program reads only the part of the screen you choose, only when you read it.
+- The program reads only the part of the screen you choose. A Find Text Area looks at the whole screen, unless you pick a part. It
+  looks when you press a hotkey, or when an automation you made is on.
 - Your text and pictures stay on your computer, unless you set up an online service with your own key.
 - A report is sent only when you send it yourself.
 - The released program sends an anonymous count when you download a shared layout, update the program or install an add-on: a
